@@ -1,0 +1,7 @@
+OSkin NG by Aietos is a separately installed mod and is not included.
+Skyrim, Mod Organizer 2, 7-Zip, BSArch, Microsoft PowerShell, .NET Framework,
+and Microsoft DirectXTex are not bundled. Their own licences apply.
+All marks, game assets and third-party textures belong to their owners.
+
+The inherited Go launcher in version 7.3.0 is not included in this release.
+The C# launcher is provided as plain source.

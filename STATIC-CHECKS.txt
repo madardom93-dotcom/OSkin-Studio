@@ -1,0 +1,6 @@
+PASS: retained all 91 GUI function names in the same order.
+PASS: worker identical after version update and UTF-8 BOM only.
+PASS: all 22 sidebar PNGs and logo byte-identical to prior embedded artwork; image decoding verified.
+PASS: no embedded Base64 execution payload or execution-policy override in release launch files.
+PASS: five UI language names and Windows UTF-8 BOM.
+NOT RUN: Windows build, Windows script parser and conversion smoke test, in-game tests.

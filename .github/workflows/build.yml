@@ -1,0 +1,30 @@
+name: Windows build and checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse scripts and smoke-test export
+        shell: powershell
+        run: .\tests\Test-Release.ps1
+      - name: Build transparent launcher
+        shell: cmd
+        run: Build.cmd
+      - name: Package source and compiled launcher
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Path dist | Out-Null
+          $files = @('OSkin-Studio-7.3.1.exe','OSkin-Studio.ps1','ExportWorker.ps1','assets','Launcher.cs','Build.cmd','Run-OSkin-Studio.cmd','README.md','README-CZ.md','CHANGELOG.md','THIRD-PARTY-NOTICES.txt','tests')
+          Copy-Item -Path $files -Destination dist -Recurse
+          Get-ChildItem dist -Recurse -File | Sort-Object FullName | ForEach-Object { (Get-FileHash -LiteralPath $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.FullName.Substring((Resolve-Path dist).Path.Length+1).Replace('\','/') } | Set-Content -Encoding ASCII dist\SHA256.txt
+          Compress-Archive -Path dist\* -DestinationPath OSkin-Studio-7.3.1-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OSkin-Studio-7.3.1-Windows
+          path: OSkin-Studio-7.3.1-Windows.zip
